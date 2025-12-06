@@ -1,0 +1,29 @@
+function esAnagrama(str1, str2){
+  let letras1, letras2, cmp = false;
+  str1 = str1.trim().toLowerCase();
+  str2 = str2.trim().toLowerCase();
+  if(str1.length !== str2.length || str1 == str2){
+     cmp = false;
+  }
+  else{
+      letras1 = str1.split('').sort();
+      letras2 = str2.split('').sort();
+      cmp = letras1.every(function(v,i){return v==this[i]}, letras2);
+  }
+  return cmp;
+}
+function esAnagrama2(str1, str2){
+  let comp = false, ind=0;
+  str1 = str1.trim().toLowerCase();
+  str2 = str2.trim().toLowerCase();
+  if(str1.length !== str2.length || str1 == str2){
+      comp = false;
+  }
+  else{
+      do{
+        comp = str1.includes(str2[ind]);
+        str1 = str1.replace(str1[ind],'');
+      }while (++ind< str1.length & comp);
+  }
+  return comp;
+}
